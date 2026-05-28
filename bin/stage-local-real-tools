@@ -1,0 +1,49 @@
+#!/usr/bin/env sh
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PROJECT_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+DEB_DIR="$PROJECT_ROOT/.local-real-tool-debs"
+STAGE_DIR="$PROJECT_ROOT/.local-real-tools"
+
+mkdir -p "$DEB_DIR" "$STAGE_DIR"
+cd "$DEB_DIR"
+
+apt-get download \
+  stress-ng \
+  stressapptest \
+  glmark2-x11 \
+  glmark2-data \
+  vkmark \
+  smartmontools \
+  nvme-cli \
+  fio \
+  lm-sensors \
+  libjudydebian1 \
+  libsctp1 \
+  libaio1t64 \
+  libgfapi0 \
+  libgfrpc0 \
+  libgfxdr0 \
+  libglusterfs0 \
+  libnbd0 \
+  libnfs14 \
+  libpmem1 \
+  libpmemobj1 \
+  librados2 \
+  librbd1 \
+  librdmacm1t64 \
+  libdaxctl1 \
+  libndctl6 \
+  ceph-common \
+  libassimp6 \
+  libdraco9 \
+  libminizip1t64 \
+  libpugixml1v5
+
+cd "$PROJECT_ROOT"
+for deb in "$DEB_DIR"/*.deb; do
+  dpkg-deb -x "$deb" "$STAGE_DIR"
+done
+
+echo "Staged real diagnostic tools under $STAGE_DIR"

@@ -1,0 +1,49 @@
+id: status_showcase
+name: Status Showcase
+description: Simulated profile that demonstrates every Prototype V1 result state.
+mode: simulated
+destructive_storage_test: false
+tests:
+  - id: showcase.pass
+    component: workflow
+    label: Demonstrate Pass
+    tool: simulated-adapter
+    destructive: false
+    simulated_status: Pass
+    simulated_duration_seconds: 5
+  - id: showcase.warning
+    component: workflow
+    label: Demonstrate Warning
+    tool: simulated-adapter
+    destructive: false
+    simulated_status: Warning
+    simulated_duration_seconds: 5
+    simulated_warning: Simulated warning for Pass With Warnings final-state handling.
+  - id: showcase.fail
+    component: workflow
+    label: Demonstrate Fail
+    tool: simulated-adapter
+    destructive: false
+    simulated_status: Fail
+    simulated_duration_seconds: 5
+  - id: showcase.skipped
+    component: workflow
+    label: Demonstrate Skipped
+    tool: simulated-adapter
+    destructive: false
+    simulated_status: Skipped
+    simulated_duration_seconds: 5
+  - id: showcase.inconclusive
+    component: workflow
+    label: Demonstrate Inconclusive
+    tool: simulated-adapter
+    destructive: false
+    simulated_status: Inconclusive
+    simulated_duration_seconds: 5
+  - id: showcase.aborted
+    component: workflow
+    label: Demonstrate Aborted
+    tool: simulated-adapter
+    destructive: false
+    simulated_status: Aborted
+    simulated_duration_seconds: 5

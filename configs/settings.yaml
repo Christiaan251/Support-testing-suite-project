@@ -1,0 +1,51 @@
+app:
+  name: Support Diagnostics Prototype
+  version: 0.1.0
+
+paths:
+  report_root: /support-results
+  profile_dir: configs/profiles
+
+runner:
+  default_profile: quick_full_system
+  simulated_mode: true
+  per_test_delay_seconds: 0.15
+  stop_on_hard_safety_failure: true
+
+storage_safety:
+  prototype_v1_no_destructive_storage: true
+  allow_destructive_tests: false
+  allow_raw_device_write: false
+  allow_scratch_file_write: true
+  default_storage_mode: read_only
+
+thresholds:
+  cpu:
+    warning_c: 90
+    hard_stop_c: 100
+    source: V1 default table
+  gpu:
+    warning_c: 85
+    hard_stop_c: 95
+    source: V1 default table
+  gpu_hotspot:
+    warning_c: 100
+    hard_stop_c: 110
+    source: V1 default table
+  nvme:
+    warning_c: 70
+    hard_stop_c: 85
+    source: V1 default table
+  sata_ssd:
+    warning_c: 65
+    hard_stop_c: 70
+    source: V1 default table
+  hdd:
+    warning_c: 55
+    hard_stop_c: 60
+    source: V1 default table
+
+gui:
+  show_report_after_run: true
+  require_job_reference: true
+  require_technician_id: true

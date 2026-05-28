@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+set -eu
+
+REPORT_ROOT=${1:-/support-results}
+OWNER=${SUDO_USER:-${USER:-}}
+
+if [ -z "$OWNER" ]; then
+  echo "Could not determine target user for report-root ownership." >&2
+  exit 1
+fi
+
+sudo mkdir -p "$REPORT_ROOT"
+sudo chown "$OWNER:$OWNER" "$REPORT_ROOT"
+sudo chmod 0755 "$REPORT_ROOT"
+
+echo "Prepared $REPORT_ROOT for $OWNER"

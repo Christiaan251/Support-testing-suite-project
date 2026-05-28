@@ -1,0 +1,140 @@
+id: real_smoke
+name: Real Hardware Smoke
+description: Non-destructive real-adapter smoke profile for installed day-one tools.
+mode: real
+destructive_storage_test: false
+tests:
+  - id: sensors.snapshot
+    component: sensors
+    label: Sensor snapshot
+    adapter: sensors_snapshot
+    tool: sensors
+    destructive: false
+    timeout_seconds: 5
+
+  - id: cpu.stress_ng_smoke
+    component: cpu
+    label: CPU stress-ng smoke
+    adapter: stress_ng_cpu
+    tool: stress-ng
+    destructive: false
+    duration_seconds: 30
+    workers: 0
+    cpu_method: matrixprod
+
+  - id: cpu.per_cpu_stress_ng_smoke
+    component: cpu
+    label: CPU per-logical-CPU stress-ng smoke
+    adapter: stress_ng_per_cpu
+    tool: stress-ng
+    destructive: false
+    duration_seconds_per_cpu: 5
+    max_cpus: 0
+    cpu_method: matrixprod
+
+  - id: memory.stressapptest_smoke
+    component: memory
+    label: Memory stressapptest smoke
+    adapter: stressapptest_memory
+    tool: stressapptest
+    destructive: false
+    duration_seconds: 60
+    memory_percent: 50
+    reserve_memory_mb: 4096
+
+  - id: memory.stress_ng_vm_smoke
+    component: memory
+    label: Memory stress-ng VM smoke
+    adapter: stress_ng_vm
+    tool: stress-ng
+    destructive: false
+    duration_seconds: 60
+    vm_workers: 1
+    vm_bytes: 50%
+    vm_keep: true
+    vm_populate: true
+    page_in: true
+
+  - id: gpu.glmark2_smoke
+    component: gpu
+    label: GPU OpenGL glmark2 smoke
+    adapter: glmark2
+    tool: glmark2
+    destructive: false
+    timeout_seconds: 120
+    offscreen: false
+    fullscreen: true
+    extra_args:
+      - --benchmark
+      - build:use-vbo=false
+
+  - id: gpu.vkmark_smoke
+    component: gpu
+    label: GPU Vulkan vkmark smoke
+    adapter: vkmark
+    tool: vkmark
+    destructive: false
+    timeout_seconds: 120
+    offscreen: false
+    fullscreen: true
+    extra_args:
+      - -b
+      - clear
+
+  - id: storage.smartctl_health
+    component: storage
+    label: Storage SMART health
+    adapter: smartctl_health
+    tool: smartctl
+    destructive: false
+    storage_mode: read_only
+    timeout_seconds: 20
+
+  - id: storage.nvme_smart_log
+    component: storage
+    label: NVMe SMART log
+    adapter: nvme_smart_log
+    tool: nvme
+    destructive: false
+    storage_mode: read_only
+    timeout_seconds: 20
+
+  - id: storage.fio_scratch_smoke
+    component: storage
+    label: Storage fio scratch-file smoke
+    adapter: fio_scratch
+    tool: fio
+    destructive: false
+    storage_mode: scratch_file
+    runtime_seconds: 30
+    size: 1G
+    rw: randrw
+    rwmixread: 70
+    block_size: 1M
+    direct: true
+
+  - id: system.combined_load_smoke
+    component: system
+    label: Combined CPU, memory, and GPU load smoke
+    adapter: combined_load
+    tool: stress-ng+gpu
+    destructive: false
+    duration_seconds: 60
+    cpu_workers: 0
+    vm_workers: 1
+    vm_bytes: 40%
+    include_gpu: true
+    gpu_offscreen: false
+    gpu_fullscreen: true
+    gpu_benchmark: build:use-vbo=false
+
+  - id: cooling.observation_smoke
+    component: cooling
+    label: Cooling observation smoke
+    adapter: cooling_observation
+    tool: stress-ng+sensors
+    destructive: false
+    duration_seconds: 60
+    cpu_workers: 0
+    vm_workers: 1
+    vm_bytes: 40%

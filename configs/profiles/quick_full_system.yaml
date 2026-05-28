@@ -1,0 +1,67 @@
+id: quick_full_system
+name: Quick Full System
+description: Simulation-first triage profile for Prototype V1.
+mode: simulated
+duration_target: 20 to 60 minutes in future real-adapter builds
+destructive_storage_test: false
+tests:
+  - id: inventory.preflight
+    component: inventory
+    label: Inventory and preflight
+    tool: local-inventory
+    destructive: false
+    simulated_status: Pass
+    simulated_duration_seconds: 5
+  - id: sensors.idle_baseline
+    component: sensors
+    label: Idle baseline telemetry
+    tool: simulated-sensor-sampler
+    destructive: false
+    simulated_status: Pass
+    simulated_duration_seconds: 10
+  - id: cpu.smoke
+    component: cpu
+    label: CPU smoke stress stub
+    tool: stress-ng simulated adapter
+    destructive: false
+    simulated_status: Pass
+    simulated_duration_seconds: 30
+  - id: cpu.per_core_smoke
+    component: cpu
+    label: CPU per-logical-core smoke stub
+    tool: stress-ng taskset simulated adapter
+    destructive: false
+    simulated_status: Warning
+    simulated_duration_seconds: 45
+    simulated_warning: Per-core adapter is simulated until real stress-ng integration is added.
+  - id: memory.quick
+    component: memory
+    label: OS memory quick stub
+    tool: stressapptest/stress-ng simulated adapter
+    destructive: false
+    simulated_status: Pass
+    simulated_duration_seconds: 60
+  - id: gpu.render_sanity
+    component: gpu
+    label: GPU render sanity stub
+    tool: glmark2/vkmark simulated adapter
+    destructive: false
+    simulated_status: Skipped
+    simulated_duration_seconds: 15
+    simulated_warning: GPU render sanity is simulated until OpenGL/Vulkan tools are available.
+  - id: storage.health
+    component: storage
+    label: Storage SMART/NVMe health stub
+    tool: smartctl/nvme-cli simulated adapter
+    destructive: false
+    storage_mode: read_only
+    simulated_status: Pass
+    simulated_duration_seconds: 20
+  - id: network.sanity
+    component: network
+    label: Network sanity stub
+    tool: ping/ethtool simulated adapter
+    destructive: false
+    simulated_status: Inconclusive
+    simulated_duration_seconds: 10
+    simulated_warning: Network target is not configured in Prototype V1.

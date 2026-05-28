@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Support Diagnostics Prototype V1
+Comment=Launch the local support diagnostics GUI
+Exec="/home/christiaan/Desktop/work/Support testing suite project/bin/support-diagnostics-gui"
+Path=/home/christiaan/Desktop/work/Support testing suite project
+Terminal=false
+Categories=System;

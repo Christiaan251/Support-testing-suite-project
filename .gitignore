@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+support-results-dev/
+.pytest_cache/
+.local-debs/
+.local-pyside6/
+.local-real-tool-debs/
+.local-real-tools/
+Past chats.txt
